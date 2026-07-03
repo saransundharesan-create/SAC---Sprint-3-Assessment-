@@ -1,0 +1,235 @@
+/* style.css */
+
+/* --- Reset & Base Variables --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+  --primary-color: #2b6cb0;
+  --primary-hover: #1a528d;
+  --update-color: #dd6b20;
+  --update-hover: #c05621;
+  --danger-color: #e53e3e;
+  --danger-hover: #9b2c2c;
+  --bg-color: #f7fafc;
+  --card-bg: #ffffff;
+  --text-dark: #2d3748;
+  --text-muted: #718096;
+  --border-color: #e2e8f0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+}
+
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* --- Form Layout (Task 7 & 11) --- */
+.form-container {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+#task-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  #task-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .form-group:nth-child(2), /* Description */
+  .form-group:nth-child(6)  /* Submit Button Wrap */ {
+    grid-column: span 2;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* --- Error Messages (Task 11) --- */
+.error-message {
+  color: var(--danger-color);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  min-height: 1.2rem; /* Reserves space to prevent structural shifting */
+}
+
+/* --- Submit Button Lifecycle Styling --- */
+#submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  transition: background-color 0.2s ease;
+}
+
+#submit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Dynamic State class if toggling via JS directly, or handles 'Update' rename style */
+#submit-btn.update-mode {
+  background-color: var(--update-color);
+}
+#submit-btn.update-mode:hover {
+  background-color: var(--update-hover);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-color);
+  margin: 2.5rem 0;
+}
+
+/* --- Dashboard Display List Group (Task 11) --- */
+.list-container h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+#task-list-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 650px) {
+  #task-list-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Interactive Task Cards --- */
+.task-card {
+  background-color: var(--card-bg);
+  border-left: 5px solid var(--primary-color);
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-card h3 {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  margin-bottom: 0.25rem;
+}
+
+.task-card p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.task-card p strong {
+  color: var(--text-dark);
+}
+
+/* Dynamic status borders to match workflow steps */
+.task-card[data-status="DONE"] { border-left-color: #38a169; }
+.task-card[data-status="IN_PROGRESS"] { border-left-color: #dd6b20; }
+.task-card[data-status="REVIEW"] { border-left-color: #805ad5; }
+
+/* Action Button Panel */
+.card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.card-actions button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.edit-btn {
+  background-color: #edf2f7;
+  color: var(--text-dark);
+}
+
+.edit-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.delete-btn {
+  background-color: #fff5f5;
+  color: var(--danger-color);
+}
+
+.delete-btn:hover {
+  background-color: var(--danger-color);
+  color: white;
+}

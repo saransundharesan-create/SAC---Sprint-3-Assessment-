@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 3 Assessment - Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Task Management System</h1>
+    </header>
+
+    <!-- Task 7 & 11: Main Interactive Form Layout -->
+    <section class="form-container">
+      <form id="task-form" novalidate>
+        
+        <!-- Hidden input tracking target IDs during update processes -->
+        <input type="hidden" id="task-id">
+        
+        <!-- Task Name Input Section -->
+        <div class="form-group">
+          <label for="task-name">Task Name:</label>
+          <input type="text" id="task-name" placeholder="Enter task title" required>
+          <div class="error-message" id="err-name"></div>
+        </div>
+
+        <!-- Description Textarea Section -->
+        <div class="form-group">
+          <label for="task-desc">Description:</label>
+          <textarea id="task-desc" placeholder="Describe the requirements..." required></textarea>
+          <div class="error-message" id="err-desc"></div>
+        </div>
+
+        <!-- Assigned To Input Section -->
+        <div class="form-group">
+          <label for="task-assign">Assigned To:</label>
+          <input type="text" id="task-assign" placeholder="Assignee full name" required>
+          <div class="error-message" id="err-assign"></div>
+        </div>
+
+        <!-- Due Date Picker Section -->
+        <div class="form-group">
+          <label for="task-date">Due Date:</label>
+          <input type="date" id="task-date" required>
+          <div class="error-message" id="err-date"></div>
+        </div>
+
+        <!-- Task 11: Safe Dropdown Tracking to protect field type entries -->
+        <div class="form-group">
+          <label for="task-status">Status Lifecycle Step:</label>
+          <select id="task-status" required>
+            <option value="" disabled selected>-- Select Current Lifecycle --</option>
+            <option value="TODO">To Do</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="REVIEW">Review</option>
+            <option value="DONE">Done</option>
+          </select>
+          <div class="error-message" id="err-status"></div>
+        </div>
+
+        <!-- Task 7: Target submission control button -->
+        <button type="submit" id="submit-btn">Save</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <!-- Task 11: HTML Component Group target list where runtime scripts mount data items -->
+    <section class="list-container">
+      <h2>Active Backlog & Tracking Dashboard</h2>
+      <div id="task-list-group">
+        <!-- Dynamic card elements inject here on load and mutation operations -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Connect application architecture pipeline -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
